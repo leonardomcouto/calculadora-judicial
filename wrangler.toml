@@ -1,0 +1,14 @@
+name = "calculadora-judicial"
+
+compatibility_date = "2025-01-01"
+
+pages_build_output_dir = ".next"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "calculadora-judicial-db"
+database_id = "SUBSTITUIR_ID"
+
+[[r2_buckets]]
+binding = "CALCULOS_BUCKET"
+bucket_name = "calculadora-judicial"
