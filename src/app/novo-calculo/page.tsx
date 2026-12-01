@@ -47,6 +47,14 @@ export default function NovoCalculoPage() {
 
       <ResultadoForm />
 
+import {
+  SalvarButton
+} from "@/components/actions/SalvarButton";
+
+import {
+  CodigoRecuperacao
+} from "@/components/results/CodigoRecuperacao";
+
     </main>
   );
 }

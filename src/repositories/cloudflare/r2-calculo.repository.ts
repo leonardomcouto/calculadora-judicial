@@ -1,55 +1,31 @@
-import {
-  Calculo
-} from "@/types/calculo.types";
+async salvar(
+  calculo: Calculo
+) {
+  const versaoAtual =
+    calculo.historicoVersoes.at(-1)
+      ?.versao ?? 1;
 
-import {
-  CalculoRepository
-} from "../calculo.repository";
+  await this.bucket.put(
+    `${calculo.codigo}/v${versaoAtual}.json`,
+    JSON.stringify(
+      calculo,
+      null,
+      2
+    )
+  );
 
-import {
-  R2Bucket
-} from "@/types/r2.types";
+  await this.bucket.put(
+    `${calculo.codigo}/atual.json`,
+    JSON.stringify(
+      {
+        codigo:
+          calculo.codigo,
 
-export class R2CalculoRepository
-  implements CalculoRepository
-{
-  constructor(
-    private bucket: R2Bucket
-  ) {}
+        versaoAtual,
 
-  async salvar(
-    calculo: Calculo
-  ) {
-    await this.bucket.put(
-      `${calculo.codigo}/atual.json`,
-      JSON.stringify(
-        calculo,
-        null,
-        2
-      )
-    );
-  }
-
-  async recuperar(
-    codigo: string
-  ) {
-    const arquivo =
-      await this.bucket.get(
-        `${codigo}/atual.json`
-      );
-
-    if (!arquivo) {
-      return null;
-    }
-
-    return JSON.parse(
-      await arquivo.text()
-    );
-  }
-
-  async recuperarVersao() {
-    return null;
-  }
-
-  async excluirVersao() {}
+        arquivo:
+          `v${versaoAtual}.json`
+      }
+    )
+  );
 }
