@@ -22,11 +22,9 @@ function generateId() {
 }
 
 const calculoInicial: Calculo = {
-  schemaVersion:
-    SCHEMA_VERSION,
+  schemaVersion: SCHEMA_VERSION,
 
-  engineVersion:
-    ENGINE_VERSION,
+  engineVersion: ENGINE_VERSION,
 
   codigo: "",
 
@@ -36,16 +34,14 @@ const calculoInicial: Calculo = {
     reu: "",
     descricao: "",
     observacoes: "",
-    dataElaboracao:
-      new Date()
-        .toISOString()
-        .slice(0, 10),
+    dataElaboracao: new Date()
+      .toISOString()
+      .slice(0, 10),
     dataBase: ""
   },
 
   criterios: {
-    indiceCorrecao:
-      "IPCA-E",
+    indiceCorrecao: "IPCA-E",
 
     jurosMoratorios: {
       tipo: "simples",
@@ -67,23 +63,19 @@ const calculoInicial: Calculo = {
     honorarios: {
       percentual: "0",
       valorFixo: "0",
-      incidirSobreMulta:
-        false
+      incidirSobreMulta: false
     },
 
     artigo523: {
-      modo:
-        "nao_aplicar"
+      modo: "nao_aplicar"
     },
 
-    atualizarPagamentos:
-      true
+    atualizarPagamentos: true
   },
 
   parametrosEfetivos: {
     indiceCorrecao: "",
-    competenciasUtilizadas:
-      [],
+    competenciasUtilizadas: [],
     baseMulta: "0",
     baseHonorarios: "0",
     baseArt523: "0"
@@ -119,8 +111,7 @@ const calculoInicial: Calculo = {
     despesas: "0",
     pagamentosOriginal: "0",
     pagamentosAtualizados: "0",
-    subtotalAntesAbatimentos:
-      "0",
+    subtotalAntesAbatimentos: "0",
     totalAbatimentos: "0",
     totalFinal: "0"
   },
@@ -206,3 +197,73 @@ export function CalculoProvider({
         novoDebito
       ]
     }));
+  }
+
+  function atualizarDebito(
+    id: string,
+    campo: keyof Debito,
+    valor: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      debitos: prev.debitos.map(
+        debito =>
+          debito.id === id
+            ? {
+                ...debito,
+
+                [campo]: valor
+              }
+            : debito
+      )
+    }));
+  }
+
+  function removerDebito(
+    id: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      debitos:
+        prev.debitos.filter(
+          debito =>
+            debito.id !== id
+        )
+    }));
+  }
+
+  return (
+    <CalculoContext.Provider      calculo,
+
+        setCalculo,
+
+        atualizarIdentificacao,
+
+        adicionarDebito,
+
+        atualizarDebito,
+
+        removerDebito
+      }}
+    >
+      {children}
+    </CalculoContext.Provider>
+  );
+}
+
+export function useCalculoContext() {
+  const context =
+    useContext(
+      CalculoContext
+    );
+
+  if (!context) {
+    throw new Error(
+      "Context não encontrado"
+    );
+  }
+
+  return context;
+}
