@@ -2,7 +2,7 @@
 
 import {
   createContext,
-  useContext
+  useContext,
   useState,
   ReactNode
 } from "react";

@@ -8,6 +8,10 @@ import {
   APP_NAME
 } from "@/constants/app";
 
+import {
+  CalculoProvider
+} from "@/contexts/calculo.context";
+
 export const metadata: Metadata = {
   title: APP_NAME,
 
@@ -17,13 +21,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="pt-BR">
       <body>
-        {children}
+        <CalculoProvider>
+          {children}
+        </CalculoProvider>
       </body>
     </html>
   );
