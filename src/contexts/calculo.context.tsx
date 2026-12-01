@@ -8,13 +8,18 @@ import {
 } from "react";
 
 import {
-  Calculo
+  Calculo,
+  Debito
 } from "@/types/calculo.types";
 
 import {
   ENGINE_VERSION,
   SCHEMA_VERSION
 } from "@/constants/schema-version";
+
+function generateId() {
+  return `${Date.now()}-${Math.random()}`;
+}
 
 const calculoInicial: Calculo = {
   schemaVersion:
@@ -136,6 +141,18 @@ interface CalculoContextType {
     campo: keyof Calculo["identificacao"],
     valor: string
   ) => void;
+
+  adicionarDebito: () => void;
+
+  atualizarDebito: (
+    id: string,
+    campo: keyof Debito,
+    valor: string
+  ) => void;
+
+  removerDebito: (
+    id: string
+  ) => void;
 }
 
 const CalculoContext =
@@ -165,35 +182,27 @@ export function CalculoProvider({
       identificacao: {
         ...prev.identificacao,
 
-        valor
+        [campo]: valor
       }
     }));
   }
 
-  return (
-    <CalculoContext.Provider
-      value={{
-        calculo,
-        setCalculo,
-        atualizarIdentificacao
-      }}
-    >
-      {children}
-    </CalculoContext.Provider>
-  );
-}
+  function adicionarDebito() {
+    const novoDebito: Debito = {
+      id: generateId(),
 
-export function useCalculoContext() {
-  const context =
-    useContext(
-      CalculoContext
-    );
+      vencimento: "",
 
-  if (!context) {
-    throw new Error(
-      "Context não encontrado"
-    );
-  }
+      descricao: "",
 
-  return context;
-}
+      valorOriginal: ""
+    };
+
+    setCalculo(prev => ({
+      ...prev,
+
+      debitos: [
+        ...prev.debitos,
+        novoDebito
+      ]
+    }))

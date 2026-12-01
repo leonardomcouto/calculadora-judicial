@@ -1,6 +1,14 @@
 "use client";
 
+import {
+  useCalculoForm
+} from "@/hooks/use-calculo-form";
+
 export function ResultadoForm() {
+  const {
+    calculo
+  } = useCalculoForm();
+
   return (
     <section
       className="
@@ -20,36 +28,46 @@ export function ResultadoForm() {
         Resultado
       </h2>
 
-      <div
-        className="
-          space-y-2
-        "
-      >
+      <div className="space-y-2">
+
         <div>
-          Principal:
-          R$ 0,00
+          Débitos cadastrados:{" "}
+          {calculo.debitos.length}
         </div>
 
         <div>
-          Correção:
-          R$ 0,00
+          Processo:{" "}
+          {
+            calculo.identificacao
+              .numeroProcesso
+          }
         </div>
 
         <div>
-          Juros:
-          R$ 0,00
+          Autor:{" "}
+          {
+            calculo.identificacao
+              .autor
+          }
         </div>
 
-        <div
-          className="
-            font-bold
-          "
-        >
-          Total:
-          R$ 0,00
+        <div>
+          Réu:{" "}
+          {
+            calculo.identificacao
+              .reu
+          }
         </div>
+
+        <div className="font-bold">
+          Total Final:{" "}
+          {
+            calculo.resultado
+              .totalFinal
+          }
+        </div>
+
       </div>
-
     </section>
   );
 }
