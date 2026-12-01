@@ -14,6 +14,10 @@ import {
   ResultadoForm
 } from "@/components/forms/ResultadoForm";
 
+import {
+  CalcularButton
+} from "@/components/actions/CalcularButton";
+
 export default function NovoCalculoPage() {
   return (
     <main
@@ -38,6 +42,8 @@ export default function NovoCalculoPage() {
       <DebitosForm />
 
       <CriteriosForm />
+
+      <CalcularButton />
 
       <ResultadoForm />
 
