@@ -1,3 +1,19 @@
+import {
+  IdentificacaoForm
+} from "@/components/forms/IdentificacaoForm";
+
+import {
+  DebitosForm
+} from "@/components/forms/DebitosForm";
+
+import {
+  CriteriosForm
+} from "@/components/forms/CriteriosForm";
+
+import {
+  ResultadoForm
+} from "@/components/forms/ResultadoForm";
+
 export default function NovoCalculoPage() {
   return (
     <main
@@ -5,28 +21,25 @@ export default function NovoCalculoPage() {
         max-w-7xl
         mx-auto
         p-6
+        space-y-6
       "
     >
       <h1
         className="
           text-3xl
           font-bold
-          mb-6
         "
       >
         Novo Cálculo
       </h1>
 
-      <div
-        className="
-          border
-          rounded
-          bg-white
-          p-6
-        "
-      >
-        Estrutura inicial do cálculo.
-      </div>
+      <IdentificacaoForm />
+
+      <DebitosForm />
+
+      <CriteriosForm />
+
+      <ResultadoForm />
 
     </main>
   );
