@@ -8,49 +8,32 @@ import {
   useCalculoForm
 } from "@/hooks/use-calculo-form";
 
+import {
+  CalculationFacade
+} from "@/services/calculo/calculation.facade";
+
 export function CalcularButton() {
   const {
     calculo,
     setCalculo
   } = useCalculoForm();
 
-  function calcular() {
-    const principal =
-      calculo.debitos.reduce(
-        (
-          total,
-          debito
-        ) =>
-          total +
-          Number(
-            debito.valorOriginal || 0
-          ),
-        0
+  async function handleCalcular() {
+    const resultado =
+      await CalculationFacade.calcular(
+        calculo
       );
 
-    setCalculo({
-      ...calculo,
-
-      resultado: {
-        ...calculo.resultado,
-
-        principal:
-          principal.toFixed(
-            2
-          ),
-
-        totalFinal:
-          principal.toFixed(
-            2
-          )
-      }
-    });
+    setCalculo(
+      resultado
+    );
   }
 
   return (
     <Button
+      variant="success"
       onClick={
-        calcular
+        handleCalcular
       }
     >
       Calcular
