@@ -3,7 +3,16 @@
 import { Input } from "@/components/ui/Input";
 import { FormLabel } from "@/components/ui/FormLabel";
 
+import {
+  useCalculoForm
+} from "@/hooks/use-calculo-form";
+
 export function IdentificacaoForm() {
+  const {
+    calculo,
+    atualizarIdentificacao
+  } = useCalculoForm();
+
   return (
     <section
       className="
@@ -36,7 +45,17 @@ export function IdentificacaoForm() {
             help="Número único do processo judicial."
           />
 
-          <Input />
+          <Input
+            value={
+              calculo.identificacao.numeroProcesso
+            }
+            onChange={e =>
+              atualizarIdentificacao(
+                "numeroProcesso",
+                e.target.value
+              )
+            }
+          />
         </div>
 
         <div>
@@ -47,25 +66,58 @@ export function IdentificacaoForm() {
 
           <Input
             type="date"
+            value={
+              calculo.identificacao.dataBase
+            }
+            onChange={e =>
+              atualizarIdentificacao(
+                "dataBase",
+                e.target.value
+              )
+            }
           />
         </div>
 
         <div>
           <FormLabel
             label="Autor"
+            help="Parte credora."
           />
 
-          <Input />
+          <Input
+            value={
+              calculo.identificacao.autor
+            }
+            onChange={e =>
+              atualizarIdentificacao(
+                "autor",
+                e.target.value
+              )
+            }
+          />
         </div>
 
         <div>
           <FormLabel
             label="Réu"
+            help="Parte devedora."
           />
 
-          <Input />
+          <Input
+            value={
+              calculo.identificacao.reu
+            }
+            onChange={e =>
+              atualizarIdentificacao(
+                "reu",
+                e.target.value
+              )
+            }
+          />
         </div>
+
       </div>
+
     </section>
   );
 }

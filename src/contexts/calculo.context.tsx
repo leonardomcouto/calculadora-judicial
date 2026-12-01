@@ -45,15 +45,13 @@ const calculoInicial: Calculo = {
     jurosMoratorios: {
       tipo: "simples",
       taxa: "1",
-      proRataDie:
-        false
+      proRataDie: false
     },
 
     jurosCompensatorios: {
       tipo: "simples",
       taxa: "0",
-      proRataDie:
-        false
+      proRataDie: false
     },
 
     multa: {
@@ -133,6 +131,11 @@ interface CalculoContextType {
   setCalculo: (
     calculo: Calculo
   ) => void;
+
+  atualizarIdentificacao: (
+    campo: keyof Calculo["identificacao"],
+    valor: string
+  ) => void;
 }
 
 const CalculoContext =
@@ -148,15 +151,31 @@ export function CalculoProvider({
   const [
     calculo,
     setCalculo
-  ] = useState(
+  ] = useState<Calculo>(
     calculoInicial
   );
+
+  function atualizarIdentificacao(
+    campo: keyof Calculo["identificacao"],
+    valor: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      identificacao: {
+        ...prev.identificacao,
+
+        valor
+      }
+    }));
+  }
 
   return (
     <CalculoContext.Provider
       value={{
         calculo,
-        setCalculo
+        setCalculo,
+        atualizarIdentificacao
       }}
     >
       {children}
