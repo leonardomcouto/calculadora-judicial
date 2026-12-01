@@ -9,7 +9,9 @@ import {
 
 import {
   Calculo,
-  Debito
+  Debito,
+  Pagamento,
+  CustaDespesa
 } from "@/types/calculo.types";
 
 import {
@@ -18,7 +20,7 @@ import {
 } from "@/constants/schema-version";
 
 function generateId() {
-  return `${Date.now()}-${Math.random()}`;
+  return crypto.randomUUID();
 }
 
 const calculoInicial: Calculo = {
@@ -133,6 +135,11 @@ interface CalculoContextType {
     valor: string
   ) => void;
 
+  atualizarCriterio: (
+    campo: keyof Calculo["criterios"],
+    valor: unknown
+  ) => void;
+
   adicionarDebito: () => void;
 
   atualizarDebito: (
@@ -142,6 +149,32 @@ interface CalculoContextType {
   ) => void;
 
   removerDebito: (
+    id: string
+  ) => void;
+
+  adicionarPagamento: () => void;
+
+  atualizarPagamento: (
+    id: string,
+    campo: keyof Pagamento,
+    valor: string
+  ) => void;
+
+  removerPagamento: (
+    id: string
+  ) => void;
+
+  adicionarCustaDespesa: (
+    tipo: "custa" | "despesa"
+  ) => void;
+
+  atualizarCustaDespesa: (
+    id: string,
+    campo: keyof CustaDespesa,
+    valor: unknown
+  ) => void;
+
+  removerCustaDespesa: (
     id: string
   ) => void;
 }
@@ -159,9 +192,7 @@ export function CalculoProvider({
   const [
     calculo,
     setCalculo
-  ] = useState<Calculo>(
-    calculoInicial
-  );
+  ] = useState(calculoInicial);
 
   function atualizarIdentificacao(
     campo: keyof Calculo["identificacao"],
@@ -178,15 +209,28 @@ export function CalculoProvider({
     }));
   }
 
+  function atualizarCriterio(
+    campo: keyof Calculo["criterios"],
+    valor: unknown
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      criterios: {
+        ...prev.criterios,
+
+        [campo]: valor
+      }
+    }));
+  }
+
   function adicionarDebito() {
     const novoDebito: Debito = {
       id: generateId(),
 
       vencimento: "",
 
-      descricao: "",
-
-      valorOriginal: ""
+      descricao: "ginal: ""
     };
 
     setCalculo(prev => ({
@@ -213,7 +257,7 @@ export function CalculoProvider({
             ? {
                 ...debito,
 
-                [campo]: valor
+                valor
               }
             : debito
       )
@@ -228,24 +272,164 @@ export function CalculoProvider({
 
       debitos:
         prev.debitos.filter(
-          debito =>
-            debito.id !== id
+          item =>
+            item.id !== id
+        )
+    }));
+  }
+
+  function adicionarPagamento() {
+    const pagamento: Pagamento = {
+      id: generateId(),
+
+      tipo: "pagamento",
+
+      data: "",
+
+      descricao: "",
+
+      valorOriginal: ""
+    };
+
+    setCalculo(prev => ({
+      ...prev,
+
+      pagamentos: [
+        ...prev.pagamentos,
+        pagamento
+      ]
+    }));
+  }
+
+  function atualizarPagamento(
+    id: string,
+    campo: keyof Pagamento,
+    valor: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      pagamentos:
+        prev.pagamentos.map(
+          item =>
+            item.id === id
+              ? {
+                  ...item,
+
+                  valor
+                }
+              : item
+        )
+    }));
+  }
+
+  function removerPagamento(
+    id: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      pagamentos:
+        prev.pagamentos.filter(
+          item =>
+            item.id !== id
+        )
+    }));
+  }
+
+  function adicionarCustaDespesa(
+    tipo:
+      | "custa"
+      | "despesa"
+  ) {
+    const item: CustaDespesa = {
+      id: generateId(),
+
+      tipo,
+
+      data: "",
+
+      descricao: "",
+
+      valorOriginal: "",
+
+      aplicarJuros: false
+    };
+
+    setCalculo(prev => ({
+      ...prev,
+
+      custasDespesas: [
+        ...prev.custasDespesas,
+        item
+      ]
+    }));
+  }
+
+  function atualizarCustaDespesa(
+    id: string,
+    campo: keyof CustaDespesa,
+    valor: unknown
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      custasDespesas:
+        prev.custasDespesas.map(
+          item =>
+            item.id === id
+              ? {
+                  ...item,
+
+                  valor
+                }
+              : item
+        )
+    }));
+  }
+
+  function removerCustaDespesa(
+    id: string
+  ) {
+    setCalculo(prev => ({
+      ...prev,
+
+      custasDespesas:
+        prev.custasDespesas.filter(
+          item =>
+            item.id !== id
         )
     }));
   }
 
   return (
-    <CalculoContext.Provider      calculo,
+    <CalculoContext.Provider
+      value={{
+        calculo,
 
         setCalculo,
 
         atualizarIdentificacao,
 
+        atualizarCriterio,
+
         adicionarDebito,
 
         atualizarDebito,
 
-        removerDebito
+        removerDebito,
+
+        adicionarPagamento,
+
+        atualizarPagamento,
+
+        removerPagamento,
+
+        adicionarCustaDespesa,
+
+        atualizarCustaDespesa,
+
+        removerCustaDespesa
       }}
     >
       {children}
@@ -261,7 +445,7 @@ export function useCalculoContext() {
 
   if (!context) {
     throw new Error(
-      "Context não encontrado"
+      "useCalculoContext deve ser usado dentro de CalculoProvider"
     );
   }
 
