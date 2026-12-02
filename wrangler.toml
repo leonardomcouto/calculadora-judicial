@@ -2,6 +2,10 @@ name = "calculadora-judicial"
 
 compatibility_date = "2025-01-01"
 
+[build]
+command = "npm run build"
+cwd = "./"
+
 pages_build_output_dir = "out"
 
 [[d1_databases]]
