@@ -4,10 +4,13 @@ compatibility_date = "2025-01-01"
 
 pages_build_output_dir = ".next"
 
+[build]
+command = "npm run build"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "calculadora-judicial-db"
-database_id = "a472dad3-fef1-4461-b277-bd56b9c64583"
+database_id = "SUBSTITUIR_ID"
 
 [[r2_buckets]]
 binding = "CALCULOS_BUCKET"
