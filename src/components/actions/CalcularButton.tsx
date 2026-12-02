@@ -1,8 +1,6 @@
 "use client";
 
-import {
-  Button
-} from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 
 import {
   useCalculoForm
@@ -19,14 +17,30 @@ export function CalcularButton() {
   } = useCalculoForm();
 
   async function handleCalcular() {
-    const resultado =
-      await CalculationFacade.calcular(
-        calculo
+    try {
+      const calculoCalculado =
+        await CalculationFacade.calcular(
+          calculo
+        );
+
+      setCalculo(
+        calculoCalculado
       );
 
-    setCalculo(
-      resultado
-    );
+      alert(
+        "Cálculo realizado com sucesso."
+      );
+    } catch (
+      error
+    ) {
+      console.error(
+        error
+      );
+
+      alert(
+        "Erro ao realizar o cálculo."
+      );
+    }
   }
 
   return (

@@ -1,39 +1,39 @@
-import { Calculo } from "@/types/calculo.types";
+import {
+  Calculo
+} from "@/types/calculo.types";
+
+import {
+  CalculationEngineV2Service
+} from "@/modules/calculo/calculation-engine-v2.service";
+
+import {
+  CalculationAssemblerService
+} from "@/services/calculo/calculation-assembler.service";
+
+import {
+  MemoryIndiceRepository
+} from "@/repositories/memory/memory-indice.repository";
 
 export class CalculationFacade {
   static async calcular(
     calculo: Calculo
   ): Promise<Calculo> {
-    /**
-     * Integração temporária.
-     *
-     * Na próxima etapa vamos plugar:
-     *
-     * CalculationEngineV2Service
-     */
+    const indiceRepository =
+      new MemoryIndiceRepository();
 
-    const principal =
-      calculo.debitos.reduce(
-        (total, debito) =>
-          total +
-          Number(
-            debito.valorOriginal || 0
-          ),
-        0
+    const engine =
+      new CalculationEngineV2Service(
+        indiceRepository
       );
 
-    return {
-      ...calculo,
+    const resultadoEngine =
+      await engine.calcular(
+        calculo
+      );
 
-      resultado: {
-        ...calculo.resultado,
-
-        principal:
-          principal.toFixed(2),
-
-        totalFinal:
-          principal.toFixed(2)
-      }
-    };
+    return CalculationAssemblerService.assemble(
+      calculo,
+      resultadoEngine
+    );
   }
 }
