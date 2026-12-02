@@ -4,9 +4,6 @@ compatibility_date = "2025-01-01"
 
 pages_build_output_dir = ".next"
 
-[build]
-command = "npm run build"
-
 [[d1_databases]]
 binding = "DB"
 database_name = "calculadora-judicial-db"
