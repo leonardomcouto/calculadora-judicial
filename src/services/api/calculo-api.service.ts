@@ -12,74 +12,94 @@ export interface SaveCalculationResponse {
   error?: string;
 }
 
+const STORAGE_KEY = "calculos_juridicos";
+
 export class CalculoApiService {
   static async salvar(
     calculo: Calculo
   ): Promise<SaveCalculationResponse> {
-    const response =
-      await fetch(
-        "/api/calculos",
-        {
-          method: "POST",
+    try {
+      if (typeof window === "undefined") {
+        throw new Error(
+          "localStorage não disponível no servidor"
+        );
+      }
 
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
+      const calculos = this.obterTodos();
+      calculos[calculo.codigo] = calculo;
 
-          body:
-            JSON.stringify(
-              calculo
-            )
-        }
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(calculos)
       );
 
-    const resultado =
-      await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        resultado.error ??
-          "Erro ao salvar cálculo."
-      );
+      return {
+        success: true,
+        codigo: calculo.codigo,
+        hash: calculo.hash
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro ao salvar cálculo."
+      };
     }
-
-    return resultado;
   }
 
   static async recuperar(
     codigo: string
   ): Promise<Calculo> {
-    const response =
-      await fetch(
-        `/api/calculos/${codigo}`
-      );
+    try {
+      if (typeof window === "undefined") {
+        throw new Error(
+          "localStorage não disponível no servidor"
+        );
+      }
 
-    const resultado =
-      await response.json();
+      const calculos = this.obterTodos();
+      const calculo = calculos[codigo];
 
-    if (!response.ok) {
-      throw new Error(
-        resultado.error ??
-          "Erro ao recuperar cálculo."
-      );
+      if (!calculo) {
+        throw new Error(
+          "Cálculo não encontrado."
+        );
+      }
+
+      return calculo;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  private static obterTodos(): Record<
+    string,
+    Calculo
+  > {
+    if (typeof window === "undefined") {
+      return {};
     }
 
-    return resultado as Calculo;
+    try {
+      const dados =
+        localStorage.getItem(
+          STORAGE_KEY
+        );
+
+      return dados
+        ? JSON.parse(dados)
+        : {};
+    } catch {
+      return {};
+    }
   }
 
   static async verificarSaude() {
-    const response =
-      await fetch(
-        "/api/health"
-      );
-
-    if (!response.ok) {
-      throw new Error(
-        "Serviço indisponível."
-      );
-    }
-
-    return response.json();
+    return {
+      status: "ok",
+      timestamp: new Date().toISOString()
+    };
   }
 }
