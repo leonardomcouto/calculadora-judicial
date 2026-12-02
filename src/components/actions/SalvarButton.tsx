@@ -14,78 +14,103 @@ import {
   HashService
 } from "@/services/hash/hash.service";
 
+import {
+  CalculoApiService
+} from "@/services/api/calculo-api.service";
+
 export function SalvarButton() {
   const {
     calculo,
     setCalculo
   } = useCalculoForm();
 
-  async function salvar() {
-    let calculoAtual =
-      calculo;
+  async function handleSalvar() {
+    try {
+      let calculoAtual =
+        calculo;
 
-    if (
-      !calculoAtual.codigo
-    ) {
+      /**
+       * Gera código se ainda não existir.
+       */
+
+      if (
+        !calculoAtual.codigo
+      ) {
+        calculoAtual = {
+          ...calculoAtual,
+
+          codigo:
+            CodeGeneratorService.generate()
+        };
+      }
+
+      /**
+       * Gera hash atualizado.
+       */
+
+      const hash =
+        await HashService.generate(
+          calculoAtual
+        );
+
       calculoAtual = {
         ...calculoAtual,
 
-        codigo:
-          CodeGeneratorService.generate()
+        hash
       };
-    }
 
-    const hash =
-      await HashService.generate(
+      /**
+       * Atualiza o Context.
+       */
+
+      setCalculo(
         calculoAtual
       );
 
-    calculoAtual = {
-      ...calculoAtual,
+      /**
+       * Persistência.
+       */
 
-      hash
-    };
-
-    setCalculo(
-      calculoAtual
-    );
-
-    const response =
-  await fetch(
-    "/api/calculos",
-    {
-      method: "POST",
-
-      headers: {
-        "Content-Type":
-          "application/json"
-      },
-
-      body:
-        JSON.stringify(
+      const resultado =
+        await CalculoApiService.salvar(
           calculoAtual
-        )
+        );
+
+      if (
+        resultado?.success ===
+        false
+      ) {
+        throw new Error(
+          resultado.error
+        );
+      }
+
+      alert(
+        [
+          "Cálculo salvo com sucesso.",
+          "",
+          `Código: ${calculoAtual.codigo}`
+        ].join("\n")
+      );
+    } catch (
+      error
+    ) {
+      console.error(
+        error
+      );
+
+      alert(
+        "Erro ao salvar cálculo."
+      );
     }
-  );
-
-const resultado =
-  await response.json();
-
-if (!response.ok) {
-  throw new Error(
-    resultado.error
-  );
-}
-
-    alert(
-      `Cálculo salvo.\nCódigo: ${calculoAtual.codigo}`
-    );
   }
 
   return (
     <Button
       variant="success"
-      onClick={salvar}
+      onClick={
+        handleSalvar
+      }
     >
       Salvar
     </Button>

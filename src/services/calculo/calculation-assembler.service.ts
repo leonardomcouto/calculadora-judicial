@@ -50,9 +50,6 @@ export class CalculationAssemblerService {
         ]
       },
 
-      resultado:
-        engineResult.resultado,
-
       parametrosEfetivos: {
         ...calculo.parametrosEfetivos,
 
@@ -62,7 +59,10 @@ export class CalculationAssemblerService {
 
         competenciasUtilizadas:
           engineResult.indicesHistoricos
-      }
+      },
+
+      resultado:
+        engineResult.resultado
     };
   }
 

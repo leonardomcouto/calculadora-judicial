@@ -38,97 +38,109 @@ export function ResultadoForm() {
       <div className="space-y-2">
 
         <div>
-          Principal:{" "}
+          Principal:
+          {" "}
           {formatCurrency(
             resultado.principal
           )}
         </div>
 
         <div>
-          Correção Monetária:{" "}
+          Correção Monetária:
+          {" "}
           {formatCurrency(
             resultado.correcaoMonetaria
           )}
         </div>
 
         <div>
-          Juros Moratórios:{" "}
+          Juros Moratórios:
+          {" "}
           {formatCurrency(
             resultado.jurosMoratorios
           )}
         </div>
 
         <div>
-          Juros Compensatórios:{" "}
+          Juros Compensatórios:
+          {" "}
           {formatCurrency(
             resultado.jurosCompensatorios
           )}
         </div>
 
         <div>
-          Multa:{" "}
+          Multa:
+          {" "}
           {formatCurrency(
             resultado.multa
           )}
         </div>
 
         <div>
-          Honorários:{" "}
+          Honorários:
+          {" "}
           {formatCurrency(
             resultado.honorarios
           )}
         </div>
 
         <div>
-          Multa Art. 523:{" "}
+          Multa Art. 523:
+          {" "}
           {formatCurrency(
             resultado.multa523
           )}
         </div>
 
         <div>
-          Honorários Art. 523:{" "}
+          Honorários Art. 523:
+          {" "}
           {formatCurrency(
             resultado.honorarios523
           )}
         </div>
 
         <div>
-          Custas:{" "}
+          Custas:
+          {" "}
           {formatCurrency(
             resultado.custas
           )}
         </div>
 
         <div>
-          Despesas:{" "}
+          Despesas:
+          {" "}
           {formatCurrency(
             resultado.despesas
           )}
         </div>
 
         <div>
-          Pagamentos Atualizados:{" "}
+          Pagamentos Atualizados:
+          {" "}
           {formatCurrency(
             resultado.pagamentosAtualizados
           )}
         </div>
 
-        <hr />
+      </div>
 
-        <div
-          className="
-            text-xl
-            font-bold
-            text-green-700
-          "
-        >
-          TOTAL FINAL:{" "}
-          {formatCurrency(
-            resultado.totalFinal
-          )}
-        </div>
+      <hr className="my-4" />
 
+      <div
+        className="
+          text-2xl
+          font-bold
+          text-green-700
+        "
+      >
+        TOTAL FINAL:
+        {" "}
+        {formatCurrency(
+          resultado.totalFinal
+        )}
       </div>
 
     </section>

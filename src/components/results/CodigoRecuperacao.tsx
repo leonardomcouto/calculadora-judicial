@@ -14,22 +14,23 @@ export function CodigoRecuperacao() {
   }
 
   return (
-    <div
+    <section
       className="
         border
         rounded
-        bg-green-50
         p-4
+        bg-green-50
       "
     >
-      <div
+      <h2
         className="
-          text-sm
-          text-gray-500
+          text-lg
+          font-bold
+          mb-2
         "
       >
         Código de Recuperação
-      </div>
+      </h2>
 
       <div
         className="
@@ -40,6 +41,18 @@ export function CodigoRecuperacao() {
       >
         {calculo.codigo}
       </div>
-    </div>
+
+      <div
+        className="
+          text-sm
+          text-gray-600
+          mt-2
+        "
+      >
+        Guarde este código
+        para recuperar o cálculo futuramente.
+      </div>
+
+    </section>
   );
 }

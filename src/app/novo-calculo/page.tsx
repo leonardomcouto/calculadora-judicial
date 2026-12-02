@@ -7,6 +7,14 @@ import {
 } from "@/components/forms/DebitosForm";
 
 import {
+  PagamentosForm
+} from "@/components/forms/PagamentosForm";
+
+import {
+  CustasDespesasForm
+} from "@/components/forms/CustasDespesasForm";
+
+import {
   CriteriosForm
 } from "@/components/forms/CriteriosForm";
 
@@ -17,6 +25,14 @@ import {
 import {
   CalcularButton
 } from "@/components/actions/CalcularButton";
+
+import {
+  SalvarButton
+} from "@/components/actions/SalvarButton";
+
+import {
+  CodigoRecuperacao
+} from "@/components/results/CodigoRecuperacao";
 
 export default function NovoCalculoPage() {
   return (
@@ -41,19 +57,27 @@ export default function NovoCalculoPage() {
 
       <DebitosForm />
 
+      <PagamentosForm />
+
+      <CustasDespesasForm />
+
       <CriteriosForm />
 
-      <CalcularButton />
+      <div
+        className="
+          flex
+          gap-4
+          flex-wrap
+        "
+      >
+        <CalcularButton />
+
+        <SalvarButton />
+      </div>
+
+      <CodigoRecuperacao />
 
       <ResultadoForm />
-
-import {
-  SalvarButton
-} from "@/components/actions/SalvarButton";
-
-import {
-  CodigoRecuperacao
-} from "@/components/results/CodigoRecuperacao";
 
     </main>
   );
