@@ -9,44 +9,53 @@ import {
   useCalculoForm
 } from "@/hooks/use-calculo-form";
 
+import {
+  CalculoApiService
+} from "@/services/api/calculo-api.service";
+
 export function RecuperarButton() {
-  const [
-    codigo,
-    setCodigo
-  ] = useState("");
+  const [codigo, setCodigo] =
+    useState("");
 
   const {
     setCalculo
   } = useCalculoForm();
 
-  function recuperar() {
-    const json =
+  async function recuperar() {
+    try {
       const calculo =
-  await CalculoApiService.recuperar(
-    codigo
-  );
+        await CalculoApiService.recuperar(
+          codigo
+        );
 
-setCalculo(
-  calculo
-);
+      setCalculo(
+        calculo
+      );
 
-    if (!json) {
+      alert(
+        "Cálculo recuperado com sucesso."
+      );
+    } catch (
+      error
+    ) {
+      console.error(error);
+
       alert(
         "Código não encontrado."
       );
-      return;
     }
-
-    setCalculo(
-      JSON.parse(json)
-    );
   }
 
   return (
-    <div className="flex gap-2">
-
+    <div
+      className="
+        flex
+        gap-2
+      "
+    >
       <Input
         value={codigo}
+        placeholder="ALZJ-3267"
         onChange={e =>
           setCodigo(
             e.target.value
@@ -61,7 +70,6 @@ setCalculo(
       >
         Buscar
       </Button>
-
     </div>
   );
 }
