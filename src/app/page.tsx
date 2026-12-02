@@ -8,6 +8,7 @@ export default function HomePage() {
         flex
         items-center
         justify-center
+        bg-gray-100
       "
     >
       <div
@@ -16,8 +17,8 @@ export default function HomePage() {
           p-8
           rounded-lg
           shadow-md
-          max-w-md
           w-full
+          max-w-lg
         "
       >
         <h1
@@ -37,15 +38,56 @@ export default function HomePage() {
             href="/novo-calculo"
             className="
               block
-              w-full
-              text-center
-              bg-blue-600
-              text-white
               p-3
               rounded
+              bg-blue-600
+              text-white
+              text-center
             "
           >
             Novo Cálculo
+          </Link>
+
+          <Link
+            href="/memoria"
+            className="
+              block
+              p-3
+              rounded
+              bg-green-600
+              text-white
+              text-center
+            "
+          >
+            Memória de Cálculo
+          </Link>
+
+          <Link
+            href="/indices"
+            className="
+              block
+              p-3
+              rounded
+              bg-gray-700
+              text-white
+              text-center
+            "
+          >
+            Índices Econômicos
+          </Link>
+
+          <Link
+            href="/sobre"
+            className="
+              block
+              p-3
+              rounded
+              bg-purple-700
+              text-white
+              text-center
+            "
+          >
+            Sobre
           </Link>
 
         </div>
