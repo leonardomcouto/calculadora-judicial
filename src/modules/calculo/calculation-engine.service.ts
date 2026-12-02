@@ -21,6 +21,31 @@ export interface EngineResult {
 }
 
 export class CalculationEngineService {
+  private static parseValor(
+    valor: string
+  ): number {
+    if (!valor) {
+      return 0;
+    }
+
+    return Number(
+      valor
+        .replace(
+          "R$",
+          ""
+        )
+        .replaceAll(
+          ".",
+          ""
+        )
+        .replace(
+          ",",
+          "."
+        )
+        .trim()
+    ) || 0;
+  }
+
   static async calcular(
     calculo: Calculo
   ): Promise<EngineResult> {
@@ -42,39 +67,47 @@ export class CalculationEngineService {
         calculo.debitos[i];
 
       const valor =
-        Number(
-          debito.valorOriginal || 0
+        this.parseValor(
+          debito.valorOriginal
         );
 
       principal += valor;
 
-      parcelasCalculadas.push({
-        ordem: i + 1,
+      parcelasCalculadas.push(
+        {
+          ordem: i + 1,
 
-        vencimento:
-          debito.vencimento,
+          vencimento:
+            debito.vencimento,
 
-        descricao:
-          debito.descricao,
+          descricao:
+            debito.descricao,
 
-        valorOriginal:
-          valor.toFixed(2),
+          valorOriginal:
+            valor.toFixed(
+              2
+            ),
 
-        fatorCorrecao:
-          "1.000000",
+          fatorCorrecao:
+            "1.000000",
 
-        valorCorrigido:
-          valor.toFixed(2),
+          valorCorrigido:
+            valor.toFixed(
+              2
+            ),
 
-        jurosMoratorios:
-          "0.00",
+          jurosMoratorios:
+            "0.00",
 
-        jurosCompensatorios:
-          "0.00",
+          jurosCompensatorios:
+            "0.00",
 
-        totalParcela:
-          valor.toFixed(2)
-      });
+          totalParcela:
+            valor.toFixed(
+              2
+            )
+        }
+      );
 
       memoria.push(
         `Parcela ${
@@ -95,13 +128,16 @@ export class CalculationEngineService {
       memoria.push("");
     }
 
+    const principalFormatado =
+      principal.toFixed(
+        2
+      );
+
     const resultado:
       ResultadoConsolidado =
       {
         principal:
-          principal.toFixed(
-            2
-          ),
+          principalFormatado,
 
         correcaoMonetaria:
           "0.00",
@@ -113,24 +149,18 @@ export class CalculationEngineService {
           "0.00",
 
         baseMulta:
-          principal.toFixed(
-            2
-          ),
+          principalFormatado,
 
         multa: "0.00",
 
         baseHonorarios:
-          principal.toFixed(
-            2
-          ),
+          principalFormatado,
 
         honorarios:
           "0.00",
 
         baseArt523:
-          principal.toFixed(
-            2
-          ),
+          principalFormatado,
 
         multa523:
           "0.00",
@@ -150,17 +180,13 @@ export class CalculationEngineService {
           "0.00",
 
         subtotalAntesAbatimentos:
-          principal.toFixed(
-            2
-          ),
+          principalFormatado,
 
         totalAbatimentos:
           "0.00",
 
         totalFinal:
-          principal.toFixed(
-            2
-          )
+          principalFormatado
       };
 
     return {

@@ -226,12 +226,14 @@ export function CalculoProvider({
 
   function adicionarDebito() {
     const novoDebito: Debito = {
-      id: generateId(),
+  id: generateId(),
 
-      vencimento: "",
+  vencimento: "",
 
-      descricao: "ginal: ""
-    };
+  descricao: "",
+
+  valorOriginal: ""
+};
 
     setCalculo(prev => ({
       ...prev,
@@ -244,25 +246,38 @@ export function CalculoProvider({
   }
 
   function atualizarDebito(
-    id: string,
-    campo: keyof Debito,
-    valor: string
-  ) {
-    setCalculo(prev => ({
-      ...prev,
+  id: string,
+  campo: keyof Debito,
+  valor: string
+) {
+  console.log(
+    "Atualizando débito:",
+    id,
+    campo,
+    valor
+  );
 
-      debitos: prev.debitos.map(
-        debito =>
-          debito.id === id
-            ? {
-                ...debito,
+  setCalculo(prev => ({
+    ...prev,
 
-                valor
-              }
-            : debito
-      )
-    }));
-  }
+    debitos: prev.debitos.map(
+      debito => {
+        if (
+          debito.id !== id
+        ) {
+          return debito;
+        }
+
+        return {
+          ...debito,
+
+          [campo]: valor
+        };
+      }
+    )
+  }));
+}
+
 
   function removerDebito(
     id: string
@@ -302,26 +317,26 @@ export function CalculoProvider({
   }
 
   function atualizarPagamento(
-    id: string,
-    campo: keyof Pagamento,
-    valor: string
-  ) {
-    setCalculo(prev => ({
-      ...prev,
+  id: string,
+  campo: keyof Pagamento,
+  valor: string
+) {
+  setCalculo(prev => ({
+    ...prev,
 
-      pagamentos:
-        prev.pagamentos.map(
-          item =>
-            item.id === id
-              ? {
-                  ...item,
+    pagamentos:
+      prev.pagamentos.map(
+        item =>
+          item.id === id
+            ? {
+                ...item,
 
-                  valor
-                }
-              : item
-        )
-    }));
-  }
+                [campo]: valor
+              }
+            : item
+      )
+  }));
+}
 
   function removerPagamento(
     id: string
@@ -366,27 +381,27 @@ export function CalculoProvider({
     }));
   }
 
-  function atualizarCustaDespesa(
-    id: string,
-    campo: keyof CustaDespesa,
-    valor: unknown
-  ) {
-    setCalculo(prev => ({
-      ...prev,
+ function atualizarCustaDespesa(
+  id: string,
+  campo: keyof CustaDespesa,
+  valor: unknown
+) {
+  setCalculo(prev => ({
+    ...prev,
 
-      custasDespesas:
-        prev.custasDespesas.map(
-          item =>
-            item.id === id
-              ? {
-                  ...item,
+    custasDespesas:
+      prev.custasDespesas.map(
+        item =>
+          item.id === id
+            ? {
+                ...item,
 
-                  valor
-                }
-              : item
-        )
-    }));
-  }
+                [campo]: valor
+              }
+            : item
+      )
+  }));
+}
 
   function removerCustaDespesa(
     id: string

@@ -1,57 +1,49 @@
 import {
-  Calculo
-} from "@/types/calculo.types";
+  useCalculoContext
+} from "@/contexts/calculo.context";
 
-import {
-  CalculationEngineV2Service
-} from "@/modules/calculo/calculation-engine-v2.service";
+export function useCalculoForm() {
+  const context =
+    useCalculoContext();
 
-import {
-  CalculationAssemblerService
-} from "@/services/calculo/calculation-assembler.service";
+  return {
+    calculo:
+      context.calculo,
 
-import {
-  MemoryIndiceRepository
-} from "@/repositories/memory/memory-indice.repository";
+    setCalculo:
+      context.setCalculo,
 
-export class CalculationFacade {
-  static async calcular(
-    calculo: Calculo
-  ): Promise<Calculo> {
-    /**
-     * Repositório temporário.
-     *
-     * Futuramente:
-     *
-     * CloudflareIndiceRepository
-     */
-    const indiceRepository =
-      new MemoryIndiceRepository();
+    atualizarIdentificacao:
+      context.atualizarIdentificacao,
 
-    const engine =
-      new CalculationEngineV2Service(
-        indiceRepository
-      );
+    atualizarCriterio:
+      context.atualizarCriterio,
 
-    const engineResult =
-      await engine.calcular(
-        calculo
-      );
+    adicionarDebito:
+      context.adicionarDebito,
 
-    const calculoFinal =
-      CalculationAssemblerService.assemble(
-        calculo,
-        engineResult
-      );
+    atualizarDebito:
+      context.atualizarDebito,
 
-    return calculoFinal;
-  }
+    removerDebito:
+      context.removerDebito,
 
-  static limpar(
-    calculo: Calculo
-  ): Calculo {
-    return CalculationAssemblerService.limparResultado(
-      calculo
-    );
-  }
+    adicionarPagamento:
+      context.adicionarPagamento,
+
+    atualizarPagamento:
+      context.atualizarPagamento,
+
+    removerPagamento:
+      context.removerPagamento,
+
+    adicionarCustaDespesa:
+      context.adicionarCustaDespesa,
+
+    atualizarCustaDespesa:
+      context.atualizarCustaDespesa,
+
+    removerCustaDespesa:
+      context.removerCustaDespesa
+  };
 }
